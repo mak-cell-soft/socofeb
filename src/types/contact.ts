@@ -62,6 +62,7 @@ export const PRODUCT_CATEGORY_LABELS: Record<string, string> = {
   'bois-massifs': 'Bois Massifs (Chêne, Hêtre, etc.)',
   contreplaque: 'Contreplaqué Structurel / Marine',
   osb: 'OSB/3 Norme EN 300',
+  'amenagement-sur-mesure': 'Aménagement sur mesure (Cuisines, Portes, Dressings, Placards)',
   autre: 'Autre demande spécifique',
 };
 

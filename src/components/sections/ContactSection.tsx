@@ -16,7 +16,7 @@ export function ContactSection() {
             Parlons de Votre Prochain Projet
           </h2>
           <p className="text-charcoal-light text-sm sm:text-base">
-            Que vous soyez artisan menuisier, promoteur immobilier ou particulier exigeant, nos équipes vous accueillent à Jâafer et Sidi Amor pour vous conseiller et chiffrer vos besoins.
+            Que vous recherchiez des matériaux bois et panneaux décoratifs ou un accompagnement pour vos projets d&apos;aménagement intérieur sur mesure (cuisines, portes, dressings, placards), nos équipes vous accueillent à Jâafer et Sidi Amor pour vous conseiller et chiffrer vos besoins.
           </p>
         </div>
 

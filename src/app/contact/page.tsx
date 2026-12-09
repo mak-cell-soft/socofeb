@@ -5,17 +5,28 @@ import { ContactForm } from '@/components/ui/ContactForm';
 import { MapEmbed } from '@/components/ui/MapEmbed';
 import { DepotContactCards } from '@/components/ui/DepotContactCards';
 import { COMPANY_INFO } from '@/lib/catalog';
-import { Phone, MapPin, Clock, MessageSquare, Mail, Building } from 'lucide-react';
+import { constructMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
+import { Phone, MapPin, MessageSquare, Building } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Contact & Dépôts Ariana — SOCOFEB Tunisie',
+export const metadata: Metadata = constructMetadata({
+  title: 'Contact & Dépôts Ariana — Bois, Panneaux & Sur Mesure',
   description:
-    'Contactez SOCOFEB pour vos demandes de devis bois et panneaux. Nos deux points de vente à l\'Ariana : Route de Raoued Km3 (Jâafer) et Route de Gammarth Km9 (Sidi Amor). Tél : +216 99 218 866.',
-};
+    "Contactez SOCOFEB (Mohamed Amine KLABI) pour vos devis en bois massifs, panneaux décoratifs ou projets d'aménagement sur mesure (cuisines, portes, dressings, placards). Téléphone : +216 51 625 352 | WhatsApp : +216 99 218 866. Dépôts à Jâafer & Sidi Amor – Ariana.",
+  path: '/contact',
+});
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: 'Accueil', path: '/' },
+    { name: 'Contact & Devis', path: '/contact' },
+  ]);
+
   return (
     <div className="bg-bg-light min-h-screen py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb items={[{ label: 'Contact & Devis' }]} />
 
@@ -28,13 +39,13 @@ export default function ContactPage() {
             Contactez SOCOFEB
           </h1>
           <p className="text-charcoal-light text-sm sm:text-base leading-relaxed">
-            Une question technique sur un panneau MDF ? Une commande volumineuse de bois massif ? Notre conseiller commercial <strong>Mohamed Amine KLABI</strong> et nos équipes de comptoir vous répondent dans les plus brefs délais.
+            Un besoin en bois massifs ou panneaux décoratifs ? Un projet d&apos;aménagement intérieur sur mesure (cuisine, portes, dressing, placards ou rangements) ? Notre responsable commercial <strong>{COMPANY_INFO.contactPerson}</strong> vous accompagne par téléphone, sur WhatsApp ou directement dans nos deux dépôts de l&apos;Ariana.
           </p>
         </div>
 
         {/* Contact Info Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {/* Card 1: Phone */}
+          {/* Card 1: Telephone */}
           <div className="bg-white p-6 rounded-2xl border border-wood-border shadow-card flex flex-col items-center text-center">
             <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-4 text-primary">
               <Phone className="w-6 h-6 text-accent-dark" />
@@ -43,13 +54,14 @@ export default function ContactPage() {
               Téléphone Direct
             </span>
             <a
-              href={`tel:${COMPANY_INFO.phone}`}
+              href={COMPANY_INFO.phoneUrl}
+              aria-label={`Appeler ${COMPANY_INFO.contactPerson} au ${COMPANY_INFO.phoneDisplay}`}
               className="font-bold text-base text-primary hover:text-secondary transition-colors"
             >
               {COMPANY_INFO.phoneDisplay}
             </a>
             <span className="text-xs text-gray-500 mt-1">
-              Contact : {COMPANY_INFO.contactPerson}
+              Responsable : {COMPANY_INFO.contactPerson}
             </span>
           </div>
 
@@ -59,18 +71,19 @@ export default function ContactPage() {
               <MessageSquare className="w-6 h-6" />
             </div>
             <span className="text-xs font-bold uppercase text-charcoal-light mb-1">
-              WhatsApp Professionnel
+              WhatsApp Direct
             </span>
             <a
               href={COMPANY_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-base text-primary hover:text-secondary transition-colors"
+              aria-label={`Écrire à ${COMPANY_INFO.contactPerson} sur WhatsApp au ${COMPANY_INFO.whatsappDisplay}`}
+              className="font-bold text-base text-primary hover:text-[#15803d] transition-colors"
             >
-              +216 99 218 866
+              {COMPANY_INFO.whatsappDisplay}
             </a>
             <span className="text-xs text-gray-500 mt-1">
-              Réponse instantanée
+              Conversation directe &amp; devis rapide
             </span>
           </div>
 

@@ -272,6 +272,6 @@ export async function dispatchContactLead(data: ContactFormData): Promise<Delive
   return {
     success: false,
     message:
-      "Le service de transmission de devis en ligne n'est pas configuré. Veuillez contacter directement notre responsable par WhatsApp ou téléphone au +216 99 218 866.",
+      "Le service de transmission de devis en ligne n'est pas configuré. Veuillez contacter directement Mohamed Amine KLABI par téléphone au +216 51 625 352 ou sur WhatsApp au +216 99 218 866.",
   };
 }

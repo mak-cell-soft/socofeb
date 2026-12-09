@@ -71,18 +71,26 @@ export function MapEmbed({ className }: { className?: string }) {
 
         <div className="flex items-start gap-3">
           <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold text-primary block text-sm mb-0.5">
-              Téléphone Direct
+          <div className="space-y-0.5">
+            <span className="font-bold text-primary block text-sm">
+              Contact Direct
             </span>
             <a
-              href={`tel:${COMPANY_INFO.phone}`}
-              className="text-primary font-semibold hover:text-accent transition-colors"
+              href={COMPANY_INFO.phoneUrl}
+              className="block text-primary font-semibold hover:text-accent transition-colors"
             >
-              {COMPANY_INFO.phoneDisplay}
+              Tél : {COMPANY_INFO.phoneDisplay}
+            </a>
+            <a
+              href={COMPANY_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-[#15803d] font-semibold hover:underline transition-colors"
+            >
+              WhatsApp : {COMPANY_INFO.whatsappDisplay}
             </a>
             <span className="block text-[11px] text-charcoal-light">
-              Contact : {COMPANY_INFO.contactPerson}
+              Responsable : {COMPANY_INFO.contactPerson}
             </span>
           </div>
         </div>

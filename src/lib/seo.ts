@@ -6,32 +6,37 @@ import { COMPANY_INFO } from './catalog';
 
 /**
  * Confirmed Canonical Production Domain
- * NEVER use socofeb.vercel.app or temporary domains for canonical/OG/Sitemap URLs.
+ * Defaults to the verified existing codebase origin (https://www.socofeb-decor.com).
+ * Can be explicitly overridden via NEXT_PUBLIC_SITE_URL once DNS/Search Console
+ * domain configuration is confirmed.
  */
-export const SITE_ORIGIN = 'https://www.socofeb-decor.com';
+export const SITE_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.socofeb-decor.com'
+).replace(/\/$/, '');
 
 export const SEO_DEFAULTS = {
   siteName: 'SOCOFEB Tunisie',
-  defaultTitle: 'SOCOFEB | Panneaux décoratifs et matériaux de décoration en Tunisie',
+  defaultTitle:
+    'SOCOFEB | Bois, Panneaux Décoratifs & Aménagement Intérieur Sur Mesure',
   titleTemplate: '%s | SOCOFEB Tunisie',
   defaultDescription:
-    'SOCOFEB, spécialiste des panneaux décoratifs, bois massifs et matériaux de décoration en Tunisie. Nuanciers et collections officielles : Starwood, Panelia, AGT, Stibois, MPBS, Propann et Venni. Dépôts à Jâafer & Sidi Amor – Ariana.',
+    "SOCOFEB (Société Commerciale du Fer et du Bois) en Tunisie : distribution de bois massifs et panneaux décoratifs (MDF, contreplaqué, OSB) et solutions d'aménagement intérieur sur mesure — cuisines sur mesure, portes, dressings, placards et rangements. Dépôts à Jâafer & Sidi Amor – Ariana.",
   locale: 'fr_TN',
   defaultOgImage: '/images/hero/hero-wood-workshop.webp',
   keywords: [
     'SOCOFEB',
-    'panneaux décoratifs Tunisie',
-    'panneaux bois Tunisie',
-    'panneaux muraux Tunisie',
-    'décoration intérieure Tunisie',
-    'matériaux de décoration Tunisie',
-    'décors bois',
     'panneaux décoratifs',
-    'revêtements muraux',
-    'matériaux pour décoration intérieure',
-    'fournisseurs de panneaux décoratifs en Tunisie',
+    'panneaux décoratifs Tunisie',
+    "bois et matériaux d'aménagement",
+    'aménagement intérieur',
+    'cuisines sur mesure',
+    'portes sur mesure',
+    'dressing personnalisé',
+    'placards sur mesure',
+    'solutions de rangement',
     'MDF stratifié',
     'MDF high gloss',
+    'bois massifs Tunisie',
     'Starwood Tunisie',
     'Panelia Tunisie',
     'AGT Tunisie',
@@ -131,10 +136,11 @@ export function getOrganizationJsonLd() {
     '@type': 'Organization',
     '@id': `${SITE_ORIGIN}/#organization`,
     name: 'SOCOFEB (Société Commerciale du Fer et du Bois)',
+    alternateName: 'SOCOFEB',
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/images/ui/logo-socofeb.png`,
     description:
-      'Spécialiste tunisien en bois massifs et panneaux dérivés MDF, panneaux décoratifs et matériaux pour agencement intérieur.',
+      "SOCOFEB (Société Commerciale du Fer et du Bois) distribue des bois massifs et panneaux décoratifs (MDF, contreplaqué, OSB) en Tunisie et accompagne les projets d'aménagement intérieur sur mesure : cuisines sur mesure, portes intérieures, dressings, placards et solutions de rangement.",
     telephone: COMPANY_INFO.phone,
     email: COMPANY_INFO.email,
     address: {
@@ -143,13 +149,35 @@ export function getOrganizationJsonLd() {
       addressLocality: 'Ariana',
       addressCountry: 'TN',
     },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: COMPANY_INFO.phone,
-      contactType: 'sales',
-      areaServed: 'TN',
-      availableLanguage: ['French', 'Arabic'],
-    },
+    knowsAbout: [
+      'Distribution de bois massifs',
+      'Panneaux décoratifs MDF, Contreplaqué et OSB',
+      'Cuisines sur mesure',
+      'Portes intérieures sur mesure',
+      'Dressings et penderies sur mesure',
+      'Placards et meubles personnalisés',
+      'Solutions de rangement sur mesure',
+      "Aménagement intérieur et optimisation d'espace",
+    ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        name: `${COMPANY_INFO.contactPerson} — Téléphone`,
+        telephone: COMPANY_INFO.phone,
+        contactType: 'sales',
+        areaServed: 'TN',
+        availableLanguage: ['French', 'Arabic'],
+      },
+      {
+        '@type': 'ContactPoint',
+        name: `${COMPANY_INFO.contactPerson} — WhatsApp`,
+        telephone: COMPANY_INFO.whatsappDisplay,
+        url: COMPANY_INFO.whatsappUrl,
+        contactType: 'customer service',
+        areaServed: 'TN',
+        availableLanguage: ['French', 'Arabic'],
+      },
+    ],
   };
 }
 
@@ -179,7 +207,9 @@ export function getLocalBusinessJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'HomeGoodsStore',
     '@id': `${SITE_ORIGIN}/#localbusiness`,
-    name: 'SOCOFEB — Vente de Panneaux Décoratifs & Bois Massifs',
+    name: 'SOCOFEB — Bois, Panneaux Décoratifs & Aménagement Sur Mesure',
+    description:
+      "Distribution de bois massifs et panneaux décoratifs (MDF, contreplaqué, OSB) et solutions d'aménagement intérieur sur mesure (cuisines, portes, dressings, placards et rangements) à l'Ariana, Tunisie.",
     image: `${SITE_ORIGIN}/images/hero/hero-wood-workshop.webp`,
     telephone: COMPANY_INFO.phone,
     email: COMPANY_INFO.email,
@@ -228,6 +258,89 @@ export function getLocalBusinessJsonLd() {
         },
       },
     ],
+  };
+}
+
+/**
+ * Service & OfferCatalog Schema.org Structured Data for Custom-Made Interior Solutions
+ * Reflects only services genuinely visible on the website.
+ */
+export function getCustomServicesJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_ORIGIN}/#solutions-sur-mesure`,
+    name: "Solutions d'aménagement intérieur sur mesure — SOCOFEB",
+    serviceType: 'Aménagement intérieur sur mesure',
+    description:
+      "SOCOFEB vous accompagne dans vos projets d'aménagement intérieur en proposant des solutions personnalisées adaptées à vos besoins et à votre espace : cuisines sur mesure, portes, dressings, placards et solutions de rangement.",
+    provider: {
+      '@id': `${SITE_ORIGIN}/#organization`,
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Tunisie',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Nos solutions sur mesure',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Cuisines sur mesure',
+            description:
+              "Conception et aménagement de cuisines sur mesure adaptées à vos dimensions et à votre espace.",
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Portes intérieures sur mesure',
+            description:
+              "Portes intérieures personnalisées aux dimensions de vos ouvertures avec finitions bois et panneaux décoratifs.",
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Dressings et penderies sur mesure',
+            description:
+              "Dressings personnalisés et penderies fonctionnelles adaptés à vos dimensions.",
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Placards et meubles personnalisés',
+            description:
+              "Placards sur mesure, meubles personnalisés et rangements intégrés.",
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Solutions de rangement sur mesure',
+            description:
+              "Aménagements et solutions de rangement personnalisées pour optimiser vos espaces.",
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: "Aménagement intérieur et optimisation d'espace",
+            description:
+              "Accompagnement de la sélection des matériaux à la réalisation de vos projets d'aménagement intérieur.",
+          },
+        },
+      ],
+    },
   };
 }
 

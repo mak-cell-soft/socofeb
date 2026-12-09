@@ -265,14 +265,14 @@ export default function ProviderDetailPage({ params }: Props) {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
               >
                 <MessageSquare className="w-4 h-4" />
-                Devis WhatsApp
+                WhatsApp (+216 99 218 866)
               </a>
               <a
-                href="tel:+21699218866"
+                href="tel:+21651625352"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
               >
                 <Phone className="w-4 h-4" />
-                Appel Direct
+                Tél (+216 51 625 352)
               </a>
             </div>
           </div>

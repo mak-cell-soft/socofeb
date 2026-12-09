@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Phone, MapPin } from 'lucide-react';
+import { Phone, MapPin, MessageSquare } from 'lucide-react';
 import { DEPOT_CONTACTS, DepotContact } from '@/lib/catalog';
 import { cn } from '@/lib/utils';
 
@@ -22,9 +22,9 @@ import { cn } from '@/lib/utils';
  * - Soft edge vignettes for smooth entrance/exit without visual pop-in.
  */
 export function DepotMarqueeBanner() {
-  // We duplicate the 5 depot & owner contacts twice per segment to ensure
-  // seamless visual density across ultra-wide desktop monitors (1440p, 4K) as well as mobile.
+  // Repeat items per segment to guarantee seamless visual density across ultra-wide desktop monitors
   const segmentItems: DepotContact[] = [
+    ...DEPOT_CONTACTS,
     ...DEPOT_CONTACTS,
     ...DEPOT_CONTACTS,
   ];
@@ -114,9 +114,9 @@ function MarqueeItem({ contact, isAriaHidden = false }: MarqueeItemProps) {
         {contact.isOwner && (
           <span
             className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-extrabold tracking-wider bg-gradient-to-r from-accent/30 to-amber-500/20 text-amber-300 border border-accent/50 uppercase shadow-sm"
-            title="Direction & Propriétaire SOCOFEB"
+            title="Responsable SOCOFEB"
           >
-            Propriétaire
+            {contact.role || 'Responsable'}
           </span>
         )}
       </div>
@@ -126,14 +126,14 @@ function MarqueeItem({ contact, isAriaHidden = false }: MarqueeItemProps) {
         •
       </span>
 
-      {/* Clickable Phone Link */}
+      {/* Clickable Telephone Link */}
       <a
         href={`tel:${contact.phoneRaw}`}
         tabIndex={isAriaHidden ? -1 : 0}
         aria-label={
           isAriaHidden
             ? undefined
-            : `Appeler ${contact.name}${contact.isOwner ? ' (Propriétaire)' : ''} (${contact.location}) au ${contact.phone}`
+            : `Appeler ${contact.name} (${contact.location}) par téléphone au ${contact.phone}`
         }
         className={cn(
           "inline-flex items-center gap-1.5 font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded px-1 py-0.5",
@@ -143,13 +143,32 @@ function MarqueeItem({ contact, isAriaHidden = false }: MarqueeItemProps) {
         )}
       >
         <Phone className="w-3 h-3 text-accent shrink-0" aria-hidden="true" />
-        <span className="whitespace-nowrap tracking-wider">{contact.phone}</span>
-        {contact.isOwner && (
-          <span className="text-[9px] font-normal text-amber-200/80 hidden md:inline ml-0.5">
-            (Direct)
-          </span>
-        )}
+        <span className="whitespace-nowrap tracking-wider">Tél : {contact.phone}</span>
       </a>
+
+      {/* Optional Clickable WhatsApp Link */}
+      {contact.whatsapp && contact.whatsappUrl && (
+        <>
+          <span className="text-accent/60 text-[10px]" aria-hidden="true">
+            •
+          </span>
+          <a
+            href={contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={isAriaHidden ? -1 : 0}
+            aria-label={
+              isAriaHidden
+                ? undefined
+                : `Écrire à ${contact.name} sur WhatsApp au ${contact.whatsapp}`
+            }
+            className="inline-flex items-center gap-1.5 font-bold text-[#4ade80] hover:text-[#86efac] hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#4ade80] rounded px-1 py-0.5"
+          >
+            <MessageSquare className="w-3 h-3 shrink-0" aria-hidden="true" />
+            <span className="whitespace-nowrap tracking-wider">WhatsApp : {contact.whatsapp}</span>
+          </a>
+        </>
+      )}
 
       {/* Bullet separator */}
       <span className="text-accent/60 text-[10px]" aria-hidden="true">

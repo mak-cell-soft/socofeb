@@ -7,7 +7,7 @@ import { ProductImageGallery, GalleryImage } from '@/components/ui/ProductImageG
 import { DecorGrid } from '@/components/ui/DecorGrid';
 import { SupplierBadge } from '@/components/ui/SupplierBadge';
 import { ContactForm } from '@/components/ui/ContactForm';
-import { PRODUCT_CATEGORIES, SUPPLIER_CONFIG } from '@/lib/catalog';
+import { COMPANY_INFO, PRODUCT_CATEGORIES, SUPPLIER_CONFIG } from '@/lib/catalog';
 import { MDFProduct } from '@/types/product';
 import { Supplier } from '@/types/image';
 import {
@@ -16,6 +16,7 @@ import {
   Layers,
   Sparkles,
   Phone,
+  MessageSquare,
   ArrowRight,
   ShieldCheck,
   Maximize,
@@ -208,13 +209,21 @@ export default function MDFProductDetailPage({ params }: Props) {
                 </a>
 
                 <a
-                  href="https://wa.me/21699218866"
+                  href={COMPANY_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  WhatsApp ({COMPANY_INFO.whatsappDisplay})
+                </a>
+
+                <a
+                  href={COMPANY_INFO.phoneUrl}
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-wood-cream hover:bg-wood-border text-primary font-bold text-xs sm:text-sm uppercase tracking-wider border border-wood-border transition-all"
                 >
                   <Phone className="w-4 h-4 text-accent" />
-                  Discuter avec un conseiller (+216 99 218 866)
+                  Appeler {COMPANY_INFO.contactPerson} ({COMPANY_INFO.phoneDisplay})
                 </a>
               </div>
             </div>

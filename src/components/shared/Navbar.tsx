@@ -57,19 +57,31 @@ export function Navbar() {
                 <MapPin className="w-3.5 h-3.5 text-accent" />
                 Ariana : Route de Raoued Km3 (Jâafer) &amp; Route de Gammarth Km9 (Sidi Amor)
               </span>
-              <span className="hidden md:flex items-center gap-1.5 text-gray-300">
+              <span className="hidden xl:flex items-center gap-1.5 text-gray-300">
                 <Building2 className="w-3.5 h-3.5 text-accent" />
-                Spécialiste Bois Massifs &amp; Panneaux Dérivés
+                Distribution Bois, Panneaux &amp; Aménagement Sur Mesure
               </span>
             </div>
 
             <div className="flex items-center gap-4">
               <a
-                href={`tel:${COMPANY_INFO.phone}`}
+                href={COMPANY_INFO.phoneUrl}
+                aria-label={`Appeler ${COMPANY_INFO.contactPerson} au ${COMPANY_INFO.phoneDisplay}`}
                 className="flex items-center gap-1.5 text-accent hover:underline font-bold"
               >
                 <Phone className="w-3 h-3 text-accent" />
-                {COMPANY_INFO.phoneDisplay} — {COMPANY_INFO.contactPerson}
+                <span>Tél : {COMPANY_INFO.phoneDisplay}</span>
+              </a>
+              <span className="text-white/25" aria-hidden="true">|</span>
+              <a
+                href={COMPANY_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Contacter ${COMPANY_INFO.contactPerson} sur WhatsApp au ${COMPANY_INFO.whatsappDisplay}`}
+                className="flex items-center gap-1.5 text-[#4ade80] hover:underline font-bold"
+              >
+                <MessageSquare className="w-3 h-3" />
+                <span>WhatsApp : {COMPANY_INFO.whatsappDisplay}</span>
               </a>
             </div>
           </div>
@@ -240,6 +252,13 @@ export function Navbar() {
             </Link>
 
             <Link
+              href="/#sur-mesure"
+              className="px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors text-white/90 hover:text-accent hover:bg-white/5"
+            >
+              Sur Mesure
+            </Link>
+
+            <Link
               href="/realisations"
               className={cn(
                 'px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
@@ -355,6 +374,13 @@ export function Navbar() {
           </Link>
 
           <Link
+            href="/#sur-mesure"
+            className="block py-2 text-sm font-bold text-accent hover:text-accent-light border-b border-white/5"
+          >
+            Solutions Sur Mesure
+          </Link>
+
+          <Link
             href="/realisations"
             className="block py-2 text-sm font-bold text-white hover:text-accent border-b border-white/5"
           >
@@ -375,7 +401,28 @@ export function Navbar() {
             Contact &amp; Dépôts
           </Link>
 
-          <div className="pt-2">
+          <div className="pt-2 space-y-2.5">
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={COMPANY_INFO.phoneUrl}
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/15"
+              >
+                <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
+                <span>Appeler</span>
+              </a>
+              <a
+                href={COMPANY_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs"
+              >
+                <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+            <p className="text-[11px] text-center text-gray-300">
+              {COMPANY_INFO.contactPerson} &bull; Tél : {COMPANY_INFO.phoneDisplay} &bull; WhatsApp : {COMPANY_INFO.whatsappDisplay}
+            </p>
             <Link
               href="/contact"
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-accent text-wood-dark font-black text-xs uppercase tracking-wider shadow-md"

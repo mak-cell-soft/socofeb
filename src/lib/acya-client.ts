@@ -41,7 +41,7 @@ export async function sendQuoteToAcya(
       statusCode: 503,
       isRetryable: false,
       message:
-        'Le service de transmission de devis est temporairement indisponible. Veuillez nous contacter directement au +216 99 218 866 ou via WhatsApp.',
+        'Le service de transmission de devis est temporairement indisponible. Veuillez contacter Mohamed Amine KLABI par téléphone au +216 51 625 352 ou sur WhatsApp au +216 99 218 866.',
     };
   }
 
@@ -125,7 +125,7 @@ export async function sendQuoteToAcya(
         statusCode,
         isRetryable: false,
         message:
-          'Le service de transmission de devis est momentanément indisponible. Veuillez nous contacter directement au +216 99 218 866.',
+          'Le service de transmission de devis est momentanément indisponible. Veuillez contacter Mohamed Amine KLABI par téléphone au +216 51 625 352 ou sur WhatsApp au +216 99 218 866.',
       };
     }
 

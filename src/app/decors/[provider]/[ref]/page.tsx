@@ -242,15 +242,15 @@ export default function DecorDetailPage({ params }: Props) {
                   className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-[1.02]"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Demander un devis sur WhatsApp
+                  WhatsApp ({COMPANY_INFO.whatsappDisplay})
                 </a>
 
                 <a
-                  href={`tel:${COMPANY_INFO.phone}`}
+                  href={COMPANY_INFO.phoneUrl}
                   className="w-full flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-wood-cream hover:bg-wood-border text-primary font-bold text-xs uppercase tracking-wider border border-wood-border transition-all"
                 >
                   <Phone className="w-3.5 h-3.5 text-accent" />
-                  Appeler ({COMPANY_INFO.phoneDisplay})
+                  Téléphone ({COMPANY_INFO.phoneDisplay})
                 </a>
 
                 <div className="flex items-center justify-between pt-3 text-[11px] text-charcoal-light">

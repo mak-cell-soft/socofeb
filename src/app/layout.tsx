@@ -4,7 +4,6 @@ import './globals.css';
 import { Navbar } from '@/components/shared/Navbar';
 import { Footer } from '@/components/shared/Footer';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
-import { COMPANY_INFO } from '@/lib/catalog';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
         url: `${SITE_ORIGIN}/images/hero/hero-wood-workshop.webp`,
         width: 1200,
         height: 630,
-        alt: 'SOCOFEB — Panneaux Décoratifs & Bois Massifs en Tunisie',
+        alt: "SOCOFEB — Bois, Panneaux Décoratifs & Aménagement Intérieur Sur Mesure en Tunisie",
       },
     ],
   },

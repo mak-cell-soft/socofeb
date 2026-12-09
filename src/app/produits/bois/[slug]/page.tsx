@@ -5,9 +5,9 @@ import { Metadata } from 'next';
 import { Breadcrumb } from '@/components/shared/Breadcrumb';
 import { ProductImageGallery, GalleryImage } from '@/components/ui/ProductImageGallery';
 import { ContactForm } from '@/components/ui/ContactForm';
-import { PRODUCT_CATEGORIES } from '@/lib/catalog';
+import { COMPANY_INFO, PRODUCT_CATEGORIES } from '@/lib/catalog';
 import { SolidWoodProduct } from '@/types/product';
-import { TreePine, CheckCircle2, Ruler, Shield, Phone, FileText } from 'lucide-react';
+import { TreePine, CheckCircle2, Ruler, Shield, Phone, FileText, MessageSquare } from 'lucide-react';
 
 interface Props {
   params: {
@@ -221,13 +221,21 @@ export default function BoisDetailPage({ params }: Props) {
                 </a>
 
                 <a
-                  href="https://wa.me/21699218866"
+                  href={COMPANY_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  WhatsApp ({COMPANY_INFO.whatsappDisplay})
+                </a>
+
+                <a
+                  href={COMPANY_INFO.phoneUrl}
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-wood-cream hover:bg-wood-border text-primary font-bold text-xs sm:text-sm uppercase tracking-wider border border-wood-border transition-all"
                 >
                   <Phone className="w-4 h-4 text-accent" />
-                  Discuter avec Mohamed Amine KLABI
+                  Appeler {COMPANY_INFO.contactPerson} ({COMPANY_INFO.phoneDisplay})
                 </a>
               </div>
             </div>

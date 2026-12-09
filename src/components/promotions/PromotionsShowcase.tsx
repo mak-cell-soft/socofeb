@@ -231,7 +231,7 @@ export function PromotionsShowcase({ initialManifest }: PromotionsShowcaseProps)
                   </a>
 
                   <a
-                    href="tel:+21699218866"
+                    href="tel:+21651625352"
                     className="group bg-white p-4 rounded-xl border border-wood-border hover:border-primary transition-all flex flex-col justify-between shadow-2xs hover:shadow-sm"
                   >
                     <div>
@@ -239,14 +239,14 @@ export function PromotionsShowcase({ initialManifest }: PromotionsShowcaseProps)
                         <Phone className="w-4 h-4" />
                       </div>
                       <h4 className="font-heading font-bold text-sm text-primary group-hover:text-secondary transition-colors">
-                        Contact Commercial
+                        Contact Téléphonique
                       </h4>
                       <p className="text-[11px] text-charcoal-light mt-1 leading-normal">
                         Vérifiez en temps réel nos tarifs par palette ou panneau.
                       </p>
                     </div>
                     <div className="mt-4 pt-2 border-t border-gray-100 flex items-center text-xs font-bold text-primary">
-                      +216 99 218 866 &rarr;
+                      +216 51 625 352 &rarr;
                     </div>
                   </a>
 
@@ -587,7 +587,7 @@ export function PromotionsShowcase({ initialManifest }: PromotionsShowcaseProps)
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-300">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                      <span>Dépôt Jâafer (Km 3, Ariana) : +216 99 218 866</span>
+                      <span>Dépôt Jâafer (Km 3, Ariana) : Tél +216 51 625 352</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
@@ -609,17 +609,17 @@ export function PromotionsShowcase({ initialManifest }: PromotionsShowcaseProps)
                     href="https://wa.me/21699218866?text=Bonjour%20SOCOFEB,%20je%20souhaite%20verifier%20la%20disponibilite%20generale%20des%20panneaux%20en%20promotion."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-wood-dark font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:scale-105"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:scale-105"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    WhatsApp Commercial
+                    WhatsApp (+216 99 218 866)
                   </a>
                   <a
-                    href="tel:+21699218866"
+                    href="tel:+21651625352"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all border border-white/20"
                   >
                     <Phone className="w-4 h-4 text-accent" />
-                    Appeler Mohamed Amine
+                    Appeler (+216 51 625 352)
                   </a>
                 </div>
               </div>

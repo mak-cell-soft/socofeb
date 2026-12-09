@@ -34,6 +34,7 @@ import { ArtisanGrid } from '@/components/artisans/ArtisanGrid';
 import { RealisationsGallery } from '@/components/artisans/RealisationsGallery';
 import { getArtisans, getAllProjectImages, getAllGlobalCategories } from '@/lib/artisans';
 import { SITE_ORIGIN } from '@/lib/seo';
+import { COMPANY_INFO } from '@/lib/catalog';
 
 export const metadata: Metadata = {
   title: 'Réalisations de Menuiserie & Ameublement sur Mesure | Socofeb Décor',
@@ -130,7 +131,7 @@ export default function RealisationsPage() {
     provider: {
       '@type': 'HomeGoodsStore',
       name: 'SOCOFEB Décor',
-      telephone: '+216 99 218 866',
+      telephone: COMPANY_INFO.phone,
       url: SITE_ORIGIN,
       address: {
         '@type': 'PostalAddress',

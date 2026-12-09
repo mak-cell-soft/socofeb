@@ -6,14 +6,14 @@ import { COMPANY_INFO } from '@/lib/catalog';
 
 export function WhatsAppButton() {
   const defaultMessage = encodeURIComponent(
-    'Bonjour SOCOFEB, je souhaite avoir des renseignements sur vos produits bois et panneaux MDF.'
+    "Bonjour SOCOFEB, je souhaite avoir des renseignements sur vos matériaux bois, panneaux décoratifs ou solutions d'aménagement sur mesure."
   );
 
   return (
     <aside aria-label="Contact rapide WhatsApp" className="fixed bottom-6 right-6 z-40 flex items-center group">
       {/* Tooltip on hover */}
       <span className="hidden sm:inline-block mr-3 px-3 py-1.5 rounded-xl bg-wood-dark/95 text-white text-xs font-semibold shadow-xl border border-accent/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
-        Besoin d&apos;un devis ? Contactez-nous
+        WhatsApp : {COMPANY_INFO.whatsappDisplay}
       </span>
 
       {/* Floating Action Button */}

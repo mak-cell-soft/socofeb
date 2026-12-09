@@ -534,7 +534,7 @@ ${isQuoteMode && formValues.quantity ? `- Quantité : ${formValues.quantity}\n` 
                   </label>
                   <input
                     type="tel"
-                    placeholder="Ex: +216 99 218 866"
+                    placeholder="Ex: +216 51 625 352"
                     disabled={isSubmitting}
                     {...register('phone')}
                     className={cn(
@@ -582,7 +582,7 @@ ${isQuoteMode && formValues.quantity ? `- Quantité : ${formValues.quantity}\n` 
                   </label>
                   <input
                     type="tel"
-                    placeholder="Ex: +216 99 218 866"
+                    placeholder="Ex: +216 51 625 352"
                     disabled={isSubmitting}
                     {...register('phone')}
                     className={cn(
@@ -612,7 +612,7 @@ ${isQuoteMode && formValues.quantity ? `- Quantité : ${formValues.quantity}\n` 
               </label>
               <input
                 type="tel"
-                placeholder="Ex: +216 99 218 866"
+                placeholder="Ex: +216 51 625 352"
                 disabled={isSubmitting}
                 {...register('phone')}
                 className={cn(

@@ -38,25 +38,36 @@ export function Footer() {
             </Link>
 
             <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">
-              Société Commerciale du Fer et du Bois. Négoce, distribution et
-              stock permanent de bois massifs et panneaux dérivés (MDF,
-              Contreplaqué, OSB) pour menuisiers, architectes et professionnels du
-              bâtiment.
+              Société Commerciale du Fer et du Bois. Distribution de bois massifs
+              et panneaux décoratifs (MDF, Contreplaqué, OSB), et accompagnement
+              pour vos projets d&apos;aménagement intérieur sur mesure : cuisines,
+              portes, dressings, placards et rangements.
             </p>
 
-            <div className="pt-2">
-              <span className="text-xs text-accent font-semibold block mb-1">
-                Direction commerciale :
+            <div className="pt-2 space-y-1.5">
+              <span className="text-xs text-accent font-semibold block">
+                Responsable commercial :
               </span>
               <p className="text-sm font-bold text-white">
                 {COMPANY_INFO.contactPerson}
               </p>
               <a
-                href={`tel:${COMPANY_INFO.phone}`}
-                className="inline-flex items-center gap-1.5 text-accent hover:underline text-sm font-bold mt-1"
+                href={COMPANY_INFO.phoneUrl}
+                aria-label={`Appeler ${COMPANY_INFO.contactPerson} au ${COMPANY_INFO.phoneDisplay}`}
+                className="flex items-center gap-1.5 text-accent hover:underline text-sm font-bold"
               >
-                <Phone className="w-3.5 h-3.5" />
-                {COMPANY_INFO.phoneDisplay}
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <span>Téléphone : {COMPANY_INFO.phoneDisplay}</span>
+              </a>
+              <a
+                href={COMPANY_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Contacter ${COMPANY_INFO.contactPerson} sur WhatsApp au ${COMPANY_INFO.whatsappDisplay}`}
+                className="flex items-center gap-1.5 text-[#4ade80] hover:underline text-sm font-bold"
+              >
+                <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                <span>WhatsApp : {COMPANY_INFO.whatsappDisplay}</span>
               </a>
             </div>
           </div>
@@ -79,6 +90,15 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/#sur-mesure"
+                  className="text-gray-300 hover:text-accent transition-colors flex items-center gap-2 group"
+                >
+                  <ChevronRight className="w-3.5 h-3.5 text-accent/70 group-hover:translate-x-1 transition-transform" />
+                  <span>Solutions Sur Mesure</span>
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/produits/mdf"
@@ -181,15 +201,24 @@ export function Footer() {
               </div>
             </div>
 
-            <a
-              href={`${COMPANY_INFO.whatsappUrl}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-accent hover:bg-accent-hover text-wood-dark font-bold text-xs uppercase tracking-wider transition-all"
-            >
-              <MessageSquare className="w-4 h-4" />
-              Écrire sur WhatsApp
-            </a>
+            <div className="space-y-2">
+              <a
+                href={COMPANY_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider transition-all"
+              >
+                <MessageSquare className="w-4 h-4" />
+                WhatsApp : {COMPANY_INFO.whatsappDisplay}
+              </a>
+              <a
+                href={COMPANY_INFO.phoneUrl}
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-accent hover:bg-accent-hover text-wood-dark font-bold text-xs uppercase tracking-wider transition-all"
+              >
+                <Phone className="w-4 h-4" />
+                Appeler : {COMPANY_INFO.phoneDisplay}
+              </a>
+            </div>
           </div>
         </div>
 

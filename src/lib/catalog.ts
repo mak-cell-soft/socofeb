@@ -354,9 +354,14 @@ export const COMPANY_INFO = {
   name: 'SOCOFEB',
   tagline: 'L\'excellence du bois, à votre portée',
   subtitle: 'Société Commerciale du Fer et du Bois',
-  phone: '+216 99 218 866',
-  phoneDisplay: '+216 99 218 866',
+  // Official direct telephone (voice calls) — separate from WhatsApp
+  phone: '+216 51 625 352',
+  phoneDisplay: '+216 51 625 352',
+  phoneRaw: '+21651625352',
+  phoneUrl: 'tel:+21651625352',
   contactPerson: 'Mohamed Amine KLABI',
+  // Official WhatsApp direct conversation
+  whatsappDisplay: '+216 99 218 866',
   whatsappNumber: '21699218866',
   whatsappUrl: 'https://wa.me/21699218866',
   email: 'contact@socofeb.tn',
@@ -366,7 +371,7 @@ export const COMPANY_INFO = {
       name: 'Siège & Dépôt Principal',
       address: 'Route de Raoued Km 3, Jâafer – Ariana, Tunisie',
       city: 'Ariana',
-      phone: '+216 99 218 866',
+      phone: '+216 51 625 352',
       hours: 'Lundi – Samedi : 07h30 – 17h30',
       coordinates: { lat: 36.8833, lng: 10.1650 },
       isHeadquarters: true,
@@ -377,7 +382,7 @@ export const COMPANY_INFO = {
       name: 'Point de Vente 2',
       address: 'Route de Gammarth Km 9, Sidi Amor – Ariana, Tunisie',
       city: 'Ariana',
-      phone: '+216 99 218 866',
+      phone: '+216 51 625 352',
       hours: 'Lundi – Samedi : 08h00 – 17h00',
       coordinates: { lat: 36.9140, lng: 10.2230 },
       isHeadquarters: false,
@@ -393,13 +398,16 @@ export const COMPANY_INFO = {
 };
 
 /**
- * Depot direct sales and technical contacts for the top banner marquee
+ * Official depot & direction contact entries for the top banner marquee and contact cards.
+ * Uses only verified official contact details for Mohamed Amine KLABI.
  */
 export interface DepotContact {
   id: string;
   name: string;
   phone: string;
   phoneRaw: string;
+  whatsapp?: string;
+  whatsappUrl?: string;
   location: string;
   depotGroup: 'Dépôt Jâafer' | 'Dépôt Sidi Amor';
   role?: string;
@@ -408,50 +416,27 @@ export interface DepotContact {
 
 export const DEPOT_CONTACTS: DepotContact[] = [
   {
-    id: 'mohamed-amine-klabi',
+    id: 'mohamed-amine-klabi-jaafer',
     name: 'Mohamed Amine KLABI',
-    phone: '+216 99 218 866',
-    phoneRaw: '+21699218866',
+    phone: '+216 51 625 352',
+    phoneRaw: '+21651625352',
+    whatsapp: '+216 99 218 866',
+    whatsappUrl: 'https://wa.me/21699218866',
     location: 'Dépôt Jâafer',
     depotGroup: 'Dépôt Jâafer',
-    role: 'Propriétaire',
+    role: 'Responsable Commercial',
     isOwner: true,
   },
   {
-    id: 'hassen-klabi',
-    name: 'Hassen KLABI',
-    phone: '+216 98 360 569',
-    phoneRaw: '+21698360569',
-    location: 'Dépôt Jâafer',
-    depotGroup: 'Dépôt Jâafer',
-    role: 'Propriétaire',
+    id: 'mohamed-amine-klabi-sidi-amor',
+    name: 'Mohamed Amine KLABI',
+    phone: '+216 51 625 352',
+    phoneRaw: '+21651625352',
+    whatsapp: '+216 99 218 866',
+    whatsappUrl: 'https://wa.me/21699218866',
+    location: 'Dépôt Sidi Amor',
+    depotGroup: 'Dépôt Sidi Amor',
+    role: 'Responsable Commercial',
     isOwner: true,
-  },
-  {
-    id: 'hassen-feidi',
-    name: 'Hassen Feidi',
-    phone: '+216 218 760',
-    phoneRaw: '+216218760',
-    location: 'Dépôt Jâafer',
-    depotGroup: 'Dépôt Jâafer',
-    isOwner: false,
-  },
-  {
-    id: 'lamine-louati',
-    name: 'Lamine LOUATI',
-    phone: '+216 99 218 762',
-    phoneRaw: '+21699218762',
-    location: 'Dépôt Sidi Amor',
-    depotGroup: 'Dépôt Sidi Amor',
-    isOwner: false,
-  },
-  {
-    id: 'afef-della',
-    name: 'Afef DELLA',
-    phone: '+216 99 218 308',
-    phoneRaw: '+21699218308',
-    location: 'Dépôt Sidi Amor',
-    depotGroup: 'Dépôt Sidi Amor',
-    isOwner: false,
   },
 ];
