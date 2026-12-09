@@ -60,6 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // 4. Secondary Commercial Pages
     {
+      url: `${baseUrl}/sur-mesure`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/promotions`,
       lastModified: now,
       changeFrequency: 'daily',

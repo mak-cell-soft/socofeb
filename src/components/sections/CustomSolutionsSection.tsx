@@ -108,7 +108,12 @@ const CUSTOM_SERVICES: CustomServiceItem[] = [
   },
 ];
 
-export function CustomSolutionsSection() {
+export function CustomSolutionsSection({
+  asPage = false,
+}: {
+  asPage?: boolean;
+} = {}) {
+  const HeadingTag = asPage ? 'h1' : 'h2';
   const generalWhatsappUrl = `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(
     "Bonjour SOCOFEB, je souhaite discuter d'un projet d'aménagement intérieur sur mesure (cuisine, portes, dressing, placards ou rangement)."
   )}`;
@@ -117,7 +122,11 @@ export function CustomSolutionsSection() {
     <section
       id="sur-mesure"
       aria-labelledby="custom-solutions-heading"
-      className="py-20 lg:py-24 bg-[#FAF6EE] border-y border-wood-border scroll-mt-24"
+      className={
+        asPage
+          ? 'py-10 lg:py-16 bg-[#FAF6EE]'
+          : 'py-20 lg:py-24 bg-[#FAF6EE] border-y border-wood-border scroll-mt-24'
+      }
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Editorial Header */}
@@ -127,12 +136,12 @@ export function CustomSolutionsSection() {
             Nos solutions sur mesure
           </span>
 
-          <h2
+          <HeadingTag
             id="custom-solutions-heading"
             className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mt-4 mb-5 leading-tight"
           >
             Vos projets d&apos;aménagement intérieur, entièrement sur mesure.
-          </h2>
+          </HeadingTag>
 
           <p className="text-charcoal text-sm sm:text-base lg:text-lg leading-relaxed mb-4">
             SOCOFEB vous accompagne dans vos projets d&apos;aménagement intérieur en proposant des solutions personnalisées adaptées à vos besoins et à votre espace : cuisines sur mesure, portes, dressings, placards et solutions de rangement.

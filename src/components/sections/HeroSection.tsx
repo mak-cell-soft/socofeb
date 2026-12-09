@@ -144,7 +144,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-gray-100 text-base sm:text-xl leading-relaxed mb-8 max-w-2xl font-light drop-shadow-sm"
           >
-            Distributeur en Tunisie de <strong>bois massifs</strong> et de <strong>panneaux décoratifs</strong> (MDF, contreplaqué, OSB), SOCOFEB vous accompagne également dans vos projets d&apos;<strong>aménagement intérieur sur mesure</strong> : cuisines, portes, dressings, placards et solutions de rangement.
+            Fournisseur de référence en Tunisie de <strong>bois massifs</strong> (Chêne, Hêtre, Bois Rouge, Blanc, Acajou) et de <strong>panneaux dérivés</strong> (MDF brut, mélaminé, high gloss, contreplaqué, OSB). Stock permanent à nos 2 dépôts de l&apos;Ariana.
           </motion.p>
 
           {/* CTAs */}
@@ -152,27 +152,20 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 mb-12"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12"
           >
             <Link
-              href="/#sur-mesure"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-accent hover:bg-accent-hover text-wood-dark font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-gold-glow transition-all hover:scale-105"
+              href="/#nuancier"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-accent hover:bg-accent-hover text-wood-dark font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-gold-glow transition-all hover:scale-105"
             >
               <Sparkles className="w-4 h-4" />
-              Nos Solutions Sur Mesure
+              Explorer le Nuancier
               <ArrowRight className="w-4 h-4" />
             </Link>
 
             <Link
-              href="/#nuancier"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider border border-white/20 hover:border-accent transition-all backdrop-blur-md"
-            >
-              Explorer le Nuancier
-            </Link>
-
-            <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider border border-white/20 hover:border-accent transition-all backdrop-blur-md"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider border border-white/20 hover:border-accent transition-all backdrop-blur-md"
             >
               <MessageSquare className="w-4 h-4 text-accent" />
               Demander un Devis

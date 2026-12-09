@@ -92,7 +92,7 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  href="/#sur-mesure"
+                  href="/sur-mesure"
                   className="text-gray-300 hover:text-accent transition-colors flex items-center gap-2 group"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-accent/70 group-hover:translate-x-1 transition-transform" />

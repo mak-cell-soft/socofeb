@@ -22,9 +22,8 @@ import { cn } from '@/lib/utils';
  * - Soft edge vignettes for smooth entrance/exit without visual pop-in.
  */
 export function DepotMarqueeBanner() {
-  // Repeat items per segment to guarantee seamless visual density across ultra-wide desktop monitors
+  // Duplicate the 5 depot & owner contacts twice per segment for seamless ultra-wide density
   const segmentItems: DepotContact[] = [
-    ...DEPOT_CONTACTS,
     ...DEPOT_CONTACTS,
     ...DEPOT_CONTACTS,
   ];

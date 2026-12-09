@@ -97,28 +97,31 @@ export function Navbar() {
             : 'bg-primary py-4 border-b border-white/10'
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 xl:gap-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-dark shadow-md group-hover:scale-105 transition-transform">
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-dark shadow-md group-hover:scale-105 transition-transform shrink-0">
               <TreePine className="w-5 h-5 sm:w-6 sm:h-6 text-wood-dark" />
             </div>
             <div className="flex flex-col">
-              <span className="font-heading font-black text-xl sm:text-2xl text-white tracking-wider leading-none">
+              <span className="font-heading font-black text-xl sm:text-2xl text-white tracking-wider leading-none whitespace-nowrap">
                 SOCOFEB
               </span>
-              <span className="text-[9px] font-bold text-accent uppercase tracking-widest mt-0.5">
+              <span className="text-[9px] font-bold text-accent uppercase tracking-widest mt-0.5 whitespace-nowrap">
                 BOIS &amp; PANNEAUX DÉRIVÉS
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          {/* Desktop Nav Links (xl+ for generous horizontal breathing room and zero label wrapping) */}
+          <nav
+            aria-label="Navigation principale"
+            className="hidden xl:flex items-center gap-1.5 2xl:gap-2.5"
+          >
             <Link
               href="/"
               className={cn(
-                'px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
+                'px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap transition-colors',
                 pathname === '/'
                   ? 'text-accent bg-white/10'
                   : 'text-white/90 hover:text-accent hover:bg-white/5'
@@ -129,20 +132,20 @@ export function Navbar() {
 
             {/* Produits Mega / Dropdown */}
             <div
-              className="relative"
+              className="relative shrink-0"
               onMouseEnter={() => setProductsOpen(true)}
               onMouseLeave={() => setProductsOpen(false)}
             >
               <button
                 className={cn(
-                  'flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
+                  'flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap transition-colors',
                   pathname.startsWith('/produits')
                     ? 'text-accent bg-white/10'
                     : 'text-white/90 hover:text-accent hover:bg-white/5'
                 )}
               >
-                Produits
-                <ChevronDown className="w-3.5 h-3.5" />
+                <span>Produits</span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0" />
               </button>
 
               {productsOpen && (
@@ -182,20 +185,20 @@ export function Navbar() {
 
             {/* Marques / Fournisseurs Dropdown */}
             <div
-              className="relative"
+              className="relative shrink-0"
               onMouseEnter={() => setBrandsOpen(true)}
               onMouseLeave={() => setBrandsOpen(false)}
             >
               <button
                 className={cn(
-                  'flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
+                  'flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap transition-colors',
                   (pathname.startsWith('/providers') || pathname.startsWith('/marques'))
                     ? 'text-accent bg-white/10'
                     : 'text-white/90 hover:text-accent hover:bg-white/5'
                 )}
               >
-                Fournisseurs
-                <ChevronDown className="w-3.5 h-3.5" />
+                <span>Fournisseurs</span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0" />
               </button>
 
               {brandsOpen && (
@@ -238,22 +241,27 @@ export function Navbar() {
             <Link
               href="/promotions"
               className={cn(
-                'relative flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
+                'relative flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors',
                 pathname === '/promotions'
                   ? 'text-accent bg-white/10'
                   : 'text-white/90 hover:text-accent hover:bg-white/5'
               )}
             >
-              <Tag className="w-3.5 h-3.5 text-accent" />
-              Promotions
-              <span className="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full ml-0.5">
+              <Tag className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span>Promotions</span>
+              <span className="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full leading-none">
                 PROMO
               </span>
             </Link>
 
             <Link
-              href="/#sur-mesure"
-              className="px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors text-white/90 hover:text-accent hover:bg-white/5"
+              href="/sur-mesure"
+              className={cn(
+                'px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors',
+                pathname === '/sur-mesure'
+                  ? 'text-accent bg-white/10'
+                  : 'text-white/90 hover:text-accent hover:bg-white/5'
+              )}
             >
               Sur Mesure
             </Link>
@@ -261,7 +269,7 @@ export function Navbar() {
             <Link
               href="/realisations"
               className={cn(
-                'px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
+                'px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors',
                 pathname === '/realisations'
                   ? 'text-accent bg-white/10'
                   : 'text-white/90 hover:text-accent hover:bg-white/5'
@@ -273,7 +281,7 @@ export function Navbar() {
             <Link
               href="/a-propos"
               className={cn(
-                'px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
+                'px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors',
                 pathname === '/a-propos'
                   ? 'text-accent bg-white/10'
                   : 'text-white/90 hover:text-accent hover:bg-white/5'
@@ -285,7 +293,7 @@ export function Navbar() {
             <Link
               href="/contact"
               className={cn(
-                'px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-colors',
+                'px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors',
                 pathname === '/contact'
                   ? 'text-accent bg-white/10'
                   : 'text-white/90 hover:text-accent hover:bg-white/5'
@@ -296,18 +304,18 @@ export function Navbar() {
           </nav>
 
           {/* Right Action Button (Gold CTA) */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-wood-dark font-black text-xs uppercase tracking-wider shadow-md hover:shadow-gold-glow transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-wood-dark font-black text-xs uppercase tracking-wider whitespace-nowrap shadow-md hover:shadow-gold-glow transition-all hover:scale-105"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <MessageSquare className="w-3.5 h-3.5 shrink-0" />
               Demander un devis
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile & Tablet Menu Button */}
+          <div className="flex xl:hidden items-center gap-2 shrink-0">
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Ouvrir le menu"
@@ -319,9 +327,9 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile & Tablet Drawer Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-wood-dark border-b border-accent/20 px-4 pt-3 pb-6 space-y-3 shadow-2xl animate-in fade-in duration-200">
+        <div className="xl:hidden bg-wood-dark border-b border-accent/20 px-4 pt-3 pb-6 space-y-3 shadow-2xl animate-in fade-in duration-200">
           <Link
             href="/"
             className="block py-2 text-sm font-bold text-white hover:text-accent border-b border-white/5"
@@ -374,10 +382,10 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="/#sur-mesure"
+            href="/sur-mesure"
             className="block py-2 text-sm font-bold text-accent hover:text-accent-light border-b border-white/5"
           >
-            Solutions Sur Mesure
+            Sur Mesure
           </Link>
 
           <Link

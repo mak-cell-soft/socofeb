@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { Breadcrumb } from '@/components/shared/Breadcrumb';
 import { StatsSection } from '@/components/sections/StatsSection';
+import { DepotContactCards } from '@/components/ui/DepotContactCards';
 import { COMPANY_INFO } from '@/lib/catalog';
 import { constructMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 import {
@@ -157,7 +158,7 @@ export default function AProposPage() {
               </li>
             </ul>
             <Link
-              href="/#sur-mesure"
+              href="/sur-mesure"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent transition-colors"
             >
               Explorer nos solutions sur mesure &rarr;
@@ -215,6 +216,9 @@ export default function AProposPage() {
             </p>
           </div>
         </div>
+
+        {/* Depot Teams & Direct Contacts */}
+        <DepotContactCards />
 
         {/* Direct Contact Strip */}
         <div className="bg-wood-dark text-white rounded-3xl p-6 sm:p-8 border border-accent/30 mb-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
